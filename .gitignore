@@ -53,9 +53,10 @@ models/onnx/metadata.json
 *.db
 optuna_*.log
 
-# Claude Code: override user-global .claude/ ignore so project-scoped config (skills, etc.) is trackable,
-# while keeping session-local state ignored.
-!.claude/
+# Claude Code: override user-global .claude/* ignore per shared path. Not `!.claude/`: it does not
+# re-include the contents. Not `!.claude/*`: it would also un-ignore .claude/.env and .claude/.DS_Store.
+!.claude/settings.json
+!.claude/skills/
 .claude/plans/
 .claude/settings.local.json
 
